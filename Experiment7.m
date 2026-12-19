@@ -1,17 +1,24 @@
-clc
-clear all
+clc;
+clear all;
+close all;
+
 syms x
-f=exp(-2*x^2) %our function
-ezplot(f,[-2,2]) % plot of our function
-FT=fourier(f) %Fourier transform
+
+% Define the function
+f = exp(-2*x^2);
+
+% Plot the original function
+ezplot(f,[-2,2])
+title('Original Function')
+xlabel('x')
+ylabel('f(x)')
+
+% Calculate Fourier Transform
+FT = fourier(f)
+
+% Plot Fourier Transform
+figure;
 ezplot(FT)
-z transform of
-clc
-clear all
-syms z n
-ztrans(1/4^n)
-Inverse z transform of
-clc
-clear all
-syms z n
-iztrans(2*z/(2*z-1))
+title('Fourier Transform')
+xlabel('Frequency')
+ylabel('F(w)')

@@ -1,29 +1,40 @@
+clc;
+clear all;
+close all;
+
 % Fourier Series Expansion for Square Wave
-%% Parameters as mentioned in text
-f = 500; % Frequency
-C = 4/pi; % Constant Value
-dt = 5.0e-05; % Interval between teo time steps
-tpts = (4.0e-3/5.0e-5) + 1; % Total points & quot;(final point-initial point)/Interval+1%
-for n = 1: 12 % Values we are considering to approximate Fourier Series
-instead of infinity as given in original function x(t)
-for m = 1: tpts % Here, we'll consider all & quot;t& quot; points to cover &
-quot;from 0 to 4ms interval & quot;
-s1(n,m) = (4/pi)*(1/(2*n - 1))*sin((2*n - 1)*2*pi*f*dt*(m-1)); % Approximate Fourier
-Series g(t)
+
+% Parameters
+f = 500;          % Frequency
+C = 4/pi;         % Constant value
+dt = 5.0e-05;     % Time interval
+
+% Total number of points
+tpts = (4.0e-3/5.0e-5) + 1;
+
+% Fourier Series calculation
+for n = 1:12
+    for m = 1:tpts
+        s1(n,m) = (4/pi)*(1/(2*n-1))* ...
+        sin((2*n-1)*2*pi*f*dt*(m-1));
+    end
 end
-end
+
+% Summation of Fourier Series
 for m = 1:tpts
-a1 = s1(:,m); % VERY IMPORTANT ! Here, we are assigning a1 for each
-single column (total 81)
-a2(m) = sum(a1); % Here, we are summing up the whole column to one single
-value (adding all 12 values in one column)
+    a1 = s1(:,m);
+    a2(m) = sum(a1);
 end
-% Now, we have a row vector &quot;a2&quot; with total values
-&quot;81&quot;
-f1 = a2'; % Here, we have final values &quot;f1&quot; (total 81 points) as
-transpose of a2 computed above
-t = 0.0:5.0e-5:4.0e-3; % it's already given in text (0 to 4ms with interval of 0.05 ms)
+
+% Final output
+f1 = a2';
+
+% Time vector
+t = 0.0:5.0e-5:4.0e-3;
+
+% Plot the graph
 plot(t,f1)
 xlabel('Time, s')
 ylabel('Amplitude, V')
-title('Fourier Series Expansion'
+title('Fourier Series Expansion')
+grid on;
